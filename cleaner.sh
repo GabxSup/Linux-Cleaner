@@ -514,6 +514,8 @@ main() {
             *)
                 echo -e "${RED}[ERROR] Distribution '$DISTRO' is not fully supported for package updates.${NC}"
                 log_error "Unsupported distribution for updates: $DISTRO"
+                SUMMARY_LOG+=("${RED}✘${NC} Package updates unsupported for distribution '$DISTRO'")
+                ERRORS_LOG+=("Package updates unsupported for distribution '$DISTRO'")
                 ;;
         esac
     fi
