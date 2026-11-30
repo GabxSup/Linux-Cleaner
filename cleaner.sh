@@ -530,10 +530,18 @@ main() {
         task_security_clean
     fi
 
-    log "Maintenance session finished successfully."
+    if [ ${#ERRORS_LOG[@]} -ne 0 ]; then
+        log "Maintenance session finished with errors."
+    else
+        log "Maintenance session finished successfully."
+    fi
     log "=========================================================="
 
     print_summary
+
+    if [ ${#ERRORS_LOG[@]} -ne 0 ]; then
+        return 1
+    fi
 }
 
 main "$@"
