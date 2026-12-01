@@ -216,8 +216,8 @@ task_dnf() {
 }
 
 task_pacman() {
-    capture_updates_pacman
     run_task "Refreshing keyring" "pacman -Sy archlinux-keyring --noconfirm"
+    capture_updates_pacman
     run_task "Syncing & Upgrading (Pacman)" "pacman -Syu --noconfirm"
     run_task "Checking database integrity" "pacman -Dk"
     run_task "Cleaning package cache" "pacman -Sc --noconfirm"
