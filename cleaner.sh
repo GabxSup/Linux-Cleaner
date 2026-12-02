@@ -221,7 +221,7 @@ task_pacman() {
     run_task "Syncing & Upgrading (Pacman)" "pacman -Syu --noconfirm"
     run_task "Checking database integrity" "pacman -Dk"
     run_task "Cleaning package cache" "pacman -Sc --noconfirm"
-    run_task "Removing orphans" "orphans=\$(pacman -Qdtq) && { [ -z \"\$orphans\" ] || pacman -Rns \$orphans --noconfirm; }"
+    run_task "Removing orphans" "orphans=\$(pacman -Qdtq); status=\$?; if [ \"\$status\" -eq 1 ] && [ -z \"\$orphans\" ]; then status=0; fi; [ \"\$status\" -eq 0 ] && { [ -z \"\$orphans\" ] || pacman -Rns \$orphans --noconfirm; }"
 }
 
 task_zypper() {
