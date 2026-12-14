@@ -225,8 +225,8 @@ task_pacman() {
 }
 
 task_zypper() {
-    capture_updates_zypper
     run_task "Refreshing repositories" "zypper refresh"
+    capture_updates_zypper
     run_task "Upgrading packages" "zypper update -y"
     run_task "Distribution upgrade" "zypper dist-upgrade -y"
     run_task "Cleaning cache" "zypper clean --all"
