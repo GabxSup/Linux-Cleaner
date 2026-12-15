@@ -207,8 +207,8 @@ task_apt() {
 }
 
 task_dnf() {
-    capture_updates_dnf
     run_task "Refreshing DNF metadata" "dnf check-update || [ \$? -eq 100 ]"
+    capture_updates_dnf
     run_task "Upgrading system (DNF)" "dnf upgrade --refresh -y"
     run_task "System optimization (DNF)" "dnf distro-sync -y"
     run_task "Cleaning DNF cache" "dnf clean all"
