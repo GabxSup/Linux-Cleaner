@@ -235,29 +235,45 @@ task_zypper() {
 
 # --- System Cleaning & Maintenance ---
 
+clean_user_artifacts() {
+    local user_home
+    local user_name
+    local thumbnails_dir
+    local trash_dir
+    local failed=0
+    local -a user_homes=("$@")
+
+    if [ "${#user_homes[@]}" -eq 0 ]; then
+        user_homes=(/home/* /root)
+    fi
+
+    for user_home in "${user_homes[@]}"; do
+        if [ -d "$user_home" ]; then
+            user_name=$(basename "$user_home")
+            log "Cleaning cache/trash for user: $user_name"
+
+            thumbnails_dir="$user_home/.cache/thumbnails"
+            if [ -d "$thumbnails_dir" ] && [ ! -L "$thumbnails_dir" ]; then
+                rm -rf "$thumbnails_dir"/* 2>/dev/null || failed=1
+            fi
+
+            trash_dir="$user_home/.local/share/Trash"
+            if [ -d "$trash_dir" ] && [ ! -L "$trash_dir" ]; then
+                rm -rf "$trash_dir"/* 2>/dev/null || failed=1
+            fi
+        fi
+    done
+
+    return "$failed"
+}
+
 task_deep_clean() {
-    shopt -s nullglob
     if [ -f /usr/bin/dpkg ]; then
         run_task "Deep cleaning: Removing old config files (rc)" \
             "dpkg -l 2>/dev/null | grep '^rc' | awk '{print \$2}' | xargs -r dpkg -P 2>/dev/null || true"
     fi
 
-    # User caches and trash (Process all users in /home and root)
-    for user_home in /home/* /root; do
-        if [ -d "$user_home" ]; then
-            user_name=$(basename "$user_home")
-            log "Cleaning cache/trash for user: $user_name"
-            if [ -d "$user_home/.cache/thumbnails" ]; then
-                rm -rf "$user_home/.cache/thumbnails"/* 2>/dev/null
-            fi
-            if [ -d "$user_home/.local/share/Trash" ]; then
-                rm -rf "$user_home/.local/share/Trash"/* 2>/dev/null
-            fi
-        fi
-    done
-    shopt -u nullglob
-
-    run_task "Deep cleaning: User Thumbnails & Trash" "true"
+    run_task "Deep cleaning: User Thumbnails & Trash" "clean_user_artifacts"
 }
 
 run_extended_tasks() {
