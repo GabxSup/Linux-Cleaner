@@ -4,7 +4,7 @@
 
 An advanced, automated bash script to keep your Linux system fresh, updated, clean, and secure. Features an interactive **progress bar**, **detailed task summaries**, extended package/container pruning, and a dedicated **Security Clean & Privacy Sweep** module.
 
-## What's New in v2.3 (Pro)
+## What's New in v2.1.0 (Pro)
 
 - **Security Clean & Privacy Sweep**:
   - **Memory & Crash Dump Sanitization**: Vacuums coredumps (`coredumpctl`) and removes `/var/crash/*` to prevent plaintext secrets or memory artifacts from lingering.
