@@ -253,12 +253,17 @@ clean_user_artifacts() {
             log "Cleaning cache/trash for user: $user_name"
 
             thumbnails_dir="$user_home/.cache/thumbnails"
-            if [ -d "$thumbnails_dir" ] && [ ! -L "$thumbnails_dir" ]; then
+            if [ -d "$thumbnails_dir" ] &&
+                [ ! -L "$user_home/.cache" ] &&
+                [ ! -L "$thumbnails_dir" ]; then
                 rm -rf "$thumbnails_dir"/* 2>/dev/null || failed=1
             fi
 
             trash_dir="$user_home/.local/share/Trash"
-            if [ -d "$trash_dir" ] && [ ! -L "$trash_dir" ]; then
+            if [ -d "$trash_dir" ] &&
+                [ ! -L "$user_home/.local" ] &&
+                [ ! -L "$user_home/.local/share" ] &&
+                [ ! -L "$trash_dir" ]; then
                 rm -rf "$trash_dir"/* 2>/dev/null || failed=1
             fi
         fi

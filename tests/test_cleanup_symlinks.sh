@@ -32,6 +32,22 @@ if [[ ! -f "$tmp_dir/thumbnails-target/important" || ! -f "$tmp_dir/trash-target
 fi
 
 rm "$home/.cache/thumbnails" "$home/.local/share/Trash"
+mkdir -p "$tmp_dir/cache-parent/thumbnails" "$tmp_dir/local-parent" "$tmp_dir/share-target/Trash"
+printf 'keep\n' > "$tmp_dir/cache-parent/thumbnails/important"
+printf 'keep\n' > "$tmp_dir/share-target/Trash/important"
+rm -rf "$home/.cache" "$home/.local"
+ln -s "$tmp_dir/cache-parent" "$home/.cache"
+mkdir -p "$home/.local"
+ln -s "$tmp_dir/share-target" "$home/.local/share"
+
+clean_user_artifacts "$home"
+
+if [[ ! -f "$tmp_dir/cache-parent/thumbnails/important" || ! -f "$tmp_dir/share-target/Trash/important" ]]; then
+    echo "Cleanup followed a symlink in a parent of the user's cache or trash directory" >&2
+    exit 1
+fi
+
+rm "$home/.cache" "$home/.local/share"
 mkdir -p "$home/.cache/thumbnails" "$home/.local/share/Trash"
 printf 'remove\n' > "$home/.cache/thumbnails/old"
 printf 'remove\n' > "$home/.local/share/Trash/old"
